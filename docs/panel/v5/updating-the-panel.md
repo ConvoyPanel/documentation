@@ -1,14 +1,13 @@
 # Updating the Panel
 
-This page covers updates within Convoy 5, for example from `5.0.0-alpha.1` to a newer 5.x release. To move a v4 panel
+This page covers updates within Convoy 5, for example from 5.0.0 to 5.0.1. To move a v4 panel
 onto Convoy 5, follow [Upgrading from v4](/docs/panel/v5/upgrading-from-v4) instead.
 
 ## Finding Out About Updates
 
 Security notices and news from the Convoy team that apply to your version appear on the admin overview. Critical ones
 also appear as a banner on every page an administrator opens, until you update. **Admin → Settings → Updates** lists them all, along with the newest release on
-GitHub, checked once an hour. That check only sees full releases, so until 5.0 is released, new betas appear on the
-[releases page](https://github.com/ConvoyPanel/panel/releases) instead.
+GitHub, checked once an hour. That check only sees full releases, not betas or release candidates.
 
 ## Updating
 
@@ -36,12 +35,12 @@ If you've edited `/opt/convoy/compose.yml`, the update leaves it as it is and sa
 ### Updating from 5.0.0-alpha.1
 
 The `convoy` command that came with 5.0.0-alpha.1 can't update itself, and it restarts everything at once. Replace it
-once with the one from 5.0.0-beta.1, point the install at that release, and update:
+once with the one from 5.0.0, point the install at `5`, and update:
 
 ```bash
-curl -fsSL https://github.com/ConvoyPanel/panel/releases/download/v5.0.0-beta.1/convoy -o /usr/local/bin/convoy
+curl -fsSL https://github.com/ConvoyPanel/panel/releases/download/v5.0.0/convoy -o /usr/local/bin/convoy
 chmod 755 /usr/local/bin/convoy
-sed -i 's/^CONVOY_VERSION=.*/CONVOY_VERSION=5.0.0-beta.1/' /opt/convoy/.env
+sed -i 's/^CONVOY_VERSION=.*/CONVOY_VERSION=5/' /opt/convoy/.env
 convoy upgrade
 ```
 
@@ -51,16 +50,21 @@ From then on, `convoy upgrade` keeps the command up to date itself.
 
 `convoy upgrade` updates to whatever `CONVOY_VERSION` in `/opt/convoy/.env` names:
 
-| `CONVOY_VERSION` | Updates to                                               |
-|------------------|----------------------------------------------------------|
-| `5.0.0-beta.1`   | Exactly that release, so `convoy upgrade` changes nothing. |
-| `5.1`            | The newest 5.1.x release, once 5.1 is out.               |
-| `5`              | The newest 5.x release, once 5.0 is out.                 |
+| `CONVOY_VERSION` | Updates to                                                 |
+|------------------|------------------------------------------------------------|
+| `5`              | The newest 5.x release.                                    |
+| `5.1`            | The newest 5.1.x release.                                  |
+| `5.0.1`          | Exactly that release, so `convoy upgrade` changes nothing. |
 
 None of them move a panel to Convoy 6 on its own.
 
-Until 5.0 is released, every install names an exact release. To move to a newer one, such as from an alpha to the beta,
-edit `CONVOY_VERSION`, for example to `5.0.0-beta.1`, then run `convoy upgrade`.
+An install of an alpha or beta names that exact release, so it stays there. To follow 5.x releases instead, set
+`CONVOY_VERSION` to `5`, then run `convoy upgrade`:
+
+```bash
+sed -i 's/^CONVOY_VERSION=.*/CONVOY_VERSION=5/' /opt/convoy/.env
+convoy upgrade
+```
 
 ## Getting Ready for Convoy 6
 
