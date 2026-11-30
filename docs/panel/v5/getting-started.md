@@ -1,9 +1,5 @@
 # Getting Started
 
-> [!WARNING] Beta
-> Convoy 5 is in beta. Use it for test installs and to rehearse your upgrade, and keep production panels on
-> [Convoy 4](/docs/panel/v4/getting-started) until 5.0 is released.
-
 Convoy 5 is the same panel as Convoy 4, with the same pages, API, and data, packaged differently: it runs from a
 ready-made container image on Postgres, and one command installs it. You no longer download the source, build
 containers, or run Composer yourself.
@@ -47,7 +43,7 @@ only happen on them.
 Run the installer as root:
 
 ```bash
-curl -fsSL https://install.convoypanel.com/5 | sudo bash -s -- --version 5.0.0-beta.1
+curl -fsSL https://install.convoypanel.com/5 | sudo bash
 ```
 
 It asks for two things: the hostname your customers will reach the panel on (such as `panel.example.com`), and an email
@@ -67,7 +63,7 @@ Sign in and change that password. It isn't stored anywhere else.
 To install without being asked anything, for example from a provisioning script, pass the answers up front:
 
 ```bash
-curl -fsSL https://install.convoypanel.com/5 | sudo bash -s -- --version 5.0.0-beta.1 \
+curl -fsSL https://install.convoypanel.com/5 | sudo bash -s -- \
   --domain panel.example.com --email you@example.com --yes
 ```
 
@@ -75,9 +71,9 @@ curl -fsSL https://install.convoypanel.com/5 | sudo bash -s -- --version 5.0.0-b
 
 `--version` decides what you install, and the choice is saved, so updating never moves you past it:
 
-- `5.0.0-beta.1` installs exactly that release. Until 5.0 is released, this is the only way in.
-- Once 5.0 is released, `5` (the default, when you leave `--version` out) follows the newest 5.x release, and `5.1`
-  follows the newest 5.1.x.
+- `5`, the default when you leave `--version` out, follows the newest 5.x release.
+- `5.1` follows the newest 5.1.x release.
+- `5.0.1` installs exactly that release.
 
 [Updating the Panel](/docs/panel/v5/updating-the-panel) explains how to change it later.
 
