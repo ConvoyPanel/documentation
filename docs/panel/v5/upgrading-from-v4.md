@@ -80,8 +80,29 @@ cd /var/www/convoy && docker compose up -d --force-recreate && docker compose ex
 They stop Convoy 5 and bring v4 back exactly as it was before the import. Anything that changed in Convoy 5 after the
 import, such as new servers or accounts, isn't copied back, so decide soon after upgrading.
 
-Once you're happy with Convoy 5, `/var/www/convoy` can be archived or removed. Keep the database copy in
-`/opt/convoy/backups` until you're sure.
+## Removing v4
+
+The import doesn't delete v4. It stays in `/var/www/convoy`, stopped, so you can [go back to it](#going-back-to-v4).
+Once you're sure you won't, remove it:
+
+```bash
+rm -rf /var/www/convoy
+```
+
+That removes all of v4, including its database, Redis data, and certificates. Convoy 5 doesn't use anything in that
+directory, and the copy of v4's database in `/opt/convoy/backups` stays.
+
+> [!WARNING]
+> Don't run `docker compose down` in `/var/www/convoy`. v4 and Convoy 5 share the Docker Compose project name `convoy`,
+> so it also removes Convoy 5's Redis container. If you already ran it, `convoy up` brings Redis back.
+
+Docker still has v4's images. It won't delete an image a container still uses, so run `convoy up` first. It removes
+v4's stopped containers and leaves Convoy 5 running:
+
+```bash
+convoy up
+docker image rm convoy-caddy convoy-php convoy-workers convoy-workspace mysql:8.4
+```
 
 ## After the Upgrade
 
