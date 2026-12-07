@@ -7,6 +7,17 @@
     - [Report License Abuse](project/report-license-abuse)
     - [License Verification](/lookup)
 - Panel
+    - v6 (alpha)
+        - [Getting Started](panel/v6/getting-started)
+        - [Upgrading from v5](panel/v6/upgrading-from-v5)
+        - [Updating the Panel](panel/v6/updating-the-panel)
+        - [Running Behind a Reverse Proxy](panel/v6/running-behind-a-reverse-proxy)
+        - [Adding a Node](panel/v6/adding-a-node)
+        - [Installing Templates](panel/v6/installing-templates)
+        - [Integrations](panel/v6/integrations)
+        - [Application API](panel/v6/application-api)
+        - [Telemetry](panel/v6/telemetry)
+        - [Getting Help](panel/v6/getting-help)
     - v5
         - [Getting Started](panel/v5/getting-started)
         - [Upgrading from v4](panel/v5/upgrading-from-v4)

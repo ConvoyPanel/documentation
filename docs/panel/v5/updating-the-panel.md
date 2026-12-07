@@ -68,7 +68,8 @@ convoy upgrade
 
 ## Getting Ready for Convoy 6
 
-Convoy 6 will upgrade from Convoy 5, but it doesn't keep everything. **Admin → Settings → Upgrade** lists what it will
+Convoy 6 upgrades from Convoy 5, as [Upgrading from v5](/docs/panel/v6/upgrading-from-v5) describes, but it doesn't
+keep everything. **Admin → Settings → Upgrade** lists what it will
 do with this panel's data, such as templates and ISOs it drops, nodes that need a new terminal setup, and backups it
 deletes. It only reads, so it's safe to open at any time. The same list is available from the command line:
 

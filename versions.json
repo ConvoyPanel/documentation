@@ -1,4 +1,5 @@
 {
+    "v6": { "label": "6.x (alpha)", "prerelease": true },
     "v5": { "label": "5.x" },
     "v4": { "label": "4.x" },
     "v3": { "label": "3.x", "eol": true }
